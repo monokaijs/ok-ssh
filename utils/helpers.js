@@ -3,9 +3,9 @@ function getTopicKey(chatId, topicId) {
 }
 
 function parseConnectCommand(text) {
-  const match = text.match(/^\/connect(?:\s+(?:(\w+)@)?([^\s:]+)(?::(\d+))?)?$/);
+  const match = text.match(/^\/connect(?:@\w+)?(?:\s+(?:(\w+)@)?([^\s:]+)(?::(\d+))?)?$/);
   if (!match) return null;
-  
+
   const [, username, ip, port] = match;
   return {
     username: username || null,
