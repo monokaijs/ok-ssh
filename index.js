@@ -9,6 +9,7 @@ const { handleTerminalCommand, disconnectCommand, pwdCommand } = require('./comm
 const { downloadCommand, handleFileUpload, uploadCommand } = require('./commands/fileTransfer');
 const { helpCommand } = require('./commands/help');
 const { renameTopicCommand } = require('./commands/topicManagement');
+const { perfCommand, stopPerfCommand } = require('./commands/performance');
 
 const bot = new Telegraf(process.env.BOT_TOKEN);
 
@@ -38,6 +39,8 @@ bot.command('pwd', pwdCommand);
 bot.command('download', downloadCommand);
 bot.command('upload', uploadCommand);
 bot.command('name', renameTopicCommand);
+bot.command('perf', perfCommand);
+bot.command('stopperf', stopPerfCommand);
 
 bot.action(/^auth_/, handleAuthMethodCallback);
 bot.action(/^select_key_/, handleKeySelectionCallback);
@@ -108,7 +111,9 @@ bot.launch().then(async () => {
     { command: 'pwd', description: 'Show current working directory' },
     { command: 'download', description: 'Download a file from server' },
     { command: 'upload', description: 'Show upload instructions' },
-    { command: 'name', description: 'Rename the current topic' }
+    { command: 'name', description: 'Rename the current topic' },
+    { command: 'perf', description: 'Show live server performance stats' },
+    { command: 'stopperf', description: 'Stop performance monitoring' }
   ]);
 
   console.log('Bot commands registered with Telegram');
