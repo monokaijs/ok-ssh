@@ -1,0 +1,23 @@
+services:
+  app:
+    image: ghcr.io/monokaijs/ok-ssh:latest
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - MONGODB_URI=mongodb://mongo:27017/ssh-bot
+    restart: always
+    networks:
+      - app-network
+      
+  mongo:
+    image: mongo:latest
+    volumes:
+      - mongo-data:/data/db
+    restart: always
+    networks:
+      - app-network
+
+volumes:
+  mongo-data:
+    
+networks:
+  app-network:
