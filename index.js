@@ -92,7 +92,9 @@ bot.catch((err, ctx) => {
 });
 
 bot.launch().then(async () => {
-  console.log('Bot started successfully');
+  const botInfo = await bot.telegram.getMe();
+  bot.botInfo = botInfo;
+  console.log(`Bot started successfully as @${botInfo.username}`);
 
   await bot.telegram.setMyCommands([
     { command: 'start', description: 'Start the bot and see welcome message' },

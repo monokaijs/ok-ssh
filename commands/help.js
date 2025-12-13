@@ -13,13 +13,7 @@ async function helpCommand(ctx) {
 *SSH Key Management:*
 /addkey - Add a new SSH private key
   • Upload the key file directly (choose name after), or
-  • Send as text:
-  \`\`\`
-  KeyName
-  -----BEGIN OPENSSH PRIVATE KEY-----
-  ...
-  -----END OPENSSH PRIVATE KEY-----
-  \`\`\`
+  • Send as text with key name on first line
 
 /listkeys - List all your stored SSH keys
 /deletekey - Delete a stored SSH key
